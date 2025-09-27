@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Random Redirect</title>
+
+  <!-- Open Graph (link preview) - change these to suit your site-level preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Random Redirect — Click to go!" />
+  <meta property="og:description" content="This page redirects visitors to one of several links at random." />
+  <meta property="og:image" content="https://example.com/preview-image.jpg" />
+  <meta property="og:url" content="https://example.com/random-redirect.html" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Random Redirect — Click to go!" />
+  <meta name="twitter:description" content="This page redirects visitors to one of several links at random." />
+  <meta name="twitter:image" content="https://example.com/preview-image.jpg" />
+
+  <style>
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    .wrap{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:1rem}
+    .card{padding:1.2rem 1.6rem;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+    small{color:#555}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Redirecting you...</h1>
+      <p id="which">একটু অপেক্ষা করুন — আপনি র‍্যান্ডম একটি লিংকে পাঠানো হচ্ছেন।</p>
+      <p><small id="fallback">If not redirected automatically, <a id="manualLink" href="#">click here</a>.</small></p>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIGURE HERE: change these 5 links to whatever you want ======
+    const links = [
+      "https://example.com/page1",
+      "https://example.com/page2",
+      "https://example.com/page3",
+      "https://example.com/page4",
+      "https://example.com/page5"
+    ];
+    // ======================================================================
+
+    // pick random index
+    const idx = Math.floor(Math.random() * links.length);
+    const chosen = links[idx];
+
+    // update UI/fallback anchor so users can click if JS blocking or redirect blocked
+    document.getElementById('which').textContent = `Chosen link #${idx+1}: ${chosen}`;
+    const a = document.getElementById('manualLink');
+    a.href = chosen;
+    a.textContent = "go to the chosen link";
+
+    // redirect after short delay (0ms for immediate). You can change 1500 -> 0 for instant.
+    const DELAY_MS = 1200;
+    setTimeout(() => {
+      // use replace so browser history doesn't keep this redirect page
+      window.location.replace(chosen);
+    }, DELAY_MS);
+  </script>
+
+  <noscript>
+    <div style="position:fixed;left:0;right:0;bottom:0;background:#fff5; padding:.5rem;text-align:center">
+      JavaScript disabled — click one of these:
+      <ul>
+        <li><a href="https://example.com/page1">page1</a></li>
+        <li><a href="https://example.com/page2">page2</a></li>
+        <li><a href="https://example.com/page3">page3</a></li>
+        <li><a href="https://example.com/page4">page4</a></li>
+        <li><a href="https://example.com/page5">page5</a></li>
+      </ul>
+    </div>
+  </noscript>
+</body>
+</html>
